@@ -17,8 +17,10 @@ jobs:
       - run: |
           sed -i 's|mavenCentral()|maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }; mavenCentral()|g' FieldNav/settings.gradle
       - run: |
+          mkdir -p FieldNav/app/src/main/res/layout
+          echo '<com.maptiler.maptilersdk.map.MTMapViewClassic xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" />' > FieldNav/app/src/main/res/layout/map_view.xml
           F=FieldNav/app/src/main/java/com/example/fieldnav/OfflineMapActivity.kt
-          sed -i 's|MTMapViewClassic(this)|MTMapViewClassic(this, null)|' $F
+          sed -i 's|MTMapViewClassic(this)|layoutInflater.inflate(R.layout.map_view, null) as MTMapViewClassic|' $F
           sed -i -E '/override fun on(Start|Resume|Pause|Stop|Destroy)\(\)/d' $F
       - run: gradle assembleDebug
         working-directory: FieldNav

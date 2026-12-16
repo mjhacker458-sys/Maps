@@ -13,6 +13,7 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: unzip -o '*.zip'
+      - run: sed -i 's| android:networkSecurityConfig="@xml/network_security"||' FieldNav/app/src/main/AndroidManifest.xml
       - run: gradle assembleDebug
         working-directory: FieldNav
       - uses: actions/upload-artifact@v4

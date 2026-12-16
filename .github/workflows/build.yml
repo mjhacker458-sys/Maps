@@ -16,6 +16,10 @@ jobs:
       - run: sed -i 's| android:networkSecurityConfig="@xml/network_security"||' FieldNav/app/src/main/AndroidManifest.xml
       - run: |
           sed -i 's|mavenCentral()|maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }; mavenCentral()|g' FieldNav/settings.gradle
+      - run: |
+          F=FieldNav/app/src/main/java/com/example/fieldnav/OfflineMapActivity.kt
+          sed -i 's|MTMapViewClassic(this)|MTMapViewClassic(this, null)|' $F
+          sed -i -E '/override fun on(Start|Resume|Pause|Stop|Destroy)\(\)/d' $F
       - run: gradle assembleDebug
         working-directory: FieldNav
       - uses: actions/upload-artifact@v4

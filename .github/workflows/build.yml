@@ -12,7 +12,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - run: unzip -o FieldNav_v3.zip
+            - run: unzip -o "$(ls FieldNav_v*.zip | sort -V | tail -n 1)"
       - run: |
           sed -i 's|mavenCentral()|maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }; mavenCentral()|g' FieldNav/settings.gradle
       - run: gradle assembleDebug
